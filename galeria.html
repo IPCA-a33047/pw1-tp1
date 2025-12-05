@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria - Carrossel</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="shortcut icon" href="Imagens/icon.ico">
+</head>
+<body>
+
+<!-- CABEÇALHO -->
+<div class="total">
+    <div class="logotipo">
+        <img src="Imagens/logotipo.png" alt="Logotipo">
+    </div>
+    <div class="titulo">
+        A Natação
+    </div>
+    <div class="menu">
+        <a href="inicio.html">Home</a>
+        <a href="historia.html">História</a>
+        <a href="tipos.html">Tipos de Natação</a>
+        <a href="modalidades.html">Modalidades</a>
+        <a href="galeria.html" class="active">Galeria</a>
+    </div>
+</div>
+
+<!-- CONTEÚDO -->
+<main>
+    <section>
+        <h2 style="text-align:center; margin-top:50px;">Galeria de Fotos</h2>
+
+        <!-- CARROSSEL -->
+        <div class="slideshow-container">
+
+            <div class="mySlides fade">
+                <div class="numbertext">1 / 4</div>
+                <img src="Imagens/img3.png" alt="Foto 1">
+                <div class="text">Foto 1</div>
+            </div>
+
+            <div class="mySlides fade">
+                <div class="numbertext">2 / 4</div>
+                <img src="Imagens/img4.png" alt="Foto 2">
+                <div class="text">Foto 2</div>
+            </div>
+
+            <div class="mySlides fade">
+                <div class="numbertext">3 / 4</div>
+                <img src="Imagens/img5.png" alt="Foto 3">
+                <div class="text">Foto 3</div>
+            </div>
+
+            <div class="mySlides fade">
+                <div class="numbertext">4 / 4</div>
+                <img src="Imagens/img6.png" alt="Foto 4">
+                <div class="text">Foto 4</div>
+            </div>
+
+            <!-- Botões anterior / próximo -->
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+
+        <!-- Dots / indicadores -->
+        <div style="text-align:center; margin-top:15px;">
+            <span class="dot" onclick="currentSlide(1)"></span> 
+            <span class="dot" onclick="currentSlide(2)"></span> 
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+        </div>
+
+    </section>
+</main>
+
+<!-- RODAPÉ -->
+<div class="rodape">
+    Contactos:
+    <br>
+    <b>Telefone</b> -> 935 427 806
+    <br>
+    <b>Email</b> -> sitedenatação@gmail.com
+    <br><br>
+    Direitos reservados:
+    <br>
+    <b>Criador</b> -> Rúben Fortunas Couto
+</div>
+
+<!-- SCRIPT CARROSSEL -->
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+// Botões anterior/próximo
+function plusSlides(n) {
+    showSlides(slideIndex += n);
+}
+
+// Botões dots
+function currentSlide(n) {
+    showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+    let i;
+    let slides = document.getElementsByClassName("mySlides");
+    let dots = document.getElementsByClassName("dot");
+    if (n > slides.length) {slideIndex = 1}    
+    if (n < 1) {slideIndex = slides.length}
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+    }
+    for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+    }
+    slides[slideIndex-1].style.display = "block";  
+    dots[slideIndex-1].className += " active";
+}
+</script>
+
+</body>
+</html>

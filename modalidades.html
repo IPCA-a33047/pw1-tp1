@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modalidades da Natação</title>
+<link rel="stylesheet" href="estilos.css"> <!-- CSS global -->
+<link rel="stylesheet" href="modal-popups.css"> <!-- CSS dos pop-ups -->
+<link rel="shortcut icon" href="Imagens/icon.ico">
+</head>
+<body>
+
+<!-- CABEÇALHO -->
+<div class="total">
+    <div class="logotipo">
+        <img src="Imagens/logotipo.png" alt="Logotipo">
+    </div>
+    <div class="titulo">
+        A Natação
+    </div>
+    <div class="menu">
+        <a href="inicio.html">Home</a>
+        <a href="historia.html">História</a>
+        <a href="tipos.html">Tipos de Natação</a>
+        <a href="modalidades.html" class="active">Modalidades</a>
+        <a href="galeria.html">Galeria</a>
+    </div>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="conteudo">
+    <div class="meioModalidades">
+        <h1>As Modalidades da Natação</h1>
+
+        <div class="modalidade1">
+            <ul>
+                <li><b class="modal-foto-link" data-modal="natacao-pura">Natação Pura:</b> Competição em piscina com os quatro estilos: Mariposa, Costas, Bruços e Crawl. Regulada pela Federação Internacional de Natação.</li>
+                <li><b class="modal-foto-link" data-modal="polo-aquatico">Polo Aquático:</b> Jogo dividido em 4 partes de 8 minutos, com regras específicas sobre posse e movimentação da bola.</li>
+                <li><b class="modal-foto-link" data-modal="aguas-abertas">Natação de Águas Abertas:</b> Travessias ou provas de longa distância em rios, lagos ou mar aberto.</li>
+            </ul>
+        </div>
+
+        <div class="modalidade2">
+            <ul>
+                <li><b class="modal-foto-link" data-modal="saltos-ornamentais">Saltos Ornamentais:</b> Saltos de plataforma ou trampolim com movimentos estéticos durante a queda, avaliados em 6 quesitos.</li>
+                <li><b class="modal-foto-link" data-modal="natacao-artistica">Natação Artística:</b> Combinação de natação, ginástica e dança, com execução de rotinas sincronizadas com música.</li>
+                <li><b class="modal-foto-link" data-modal="mergulho">Mergulho:</b> Submergir com botija de ar ou mergulho livre, com técnicas recreativas ou desportivas.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- MODAIS DAS FOTOS -->
+<div id="natacao-pura" class="modal-foto">
+    <span class="close">&times;</span>
+    <div class="modal-foto-content">
+        <img src="Imagens/natacao_pura.jpg" alt="Natação Pura">
+    </div>
+</div>
+
+<div id="polo-aquatico" class="modal-foto">
+    <span class="close">&times;</span>
+    <div class="modal-foto-content">
+        <img src="Imagens/polo_aquatico.jpg" alt="Polo Aquático">
+    </div>
+</div>
+
+<div id="aguas-abertas" class="modal-foto">
+    <span class="close">&times;</span>
+    <div class="modal-foto-content">
+        <img src="Imagens/aguas_abertas.jpg" alt="Natação de Águas Abertas">
+    </div>
+</div>
+
+<div id="saltos-ornamentais" class="modal-foto">
+    <span class="close">&times;</span>
+    <div class="modal-foto-content">
+        <img src="Imagens/saltos_ornamentais.jpg" alt="Saltos Ornamentais">
+    </div>
+</div>
+
+<div id="natacao-artistica" class="modal-foto">
+    <span class="close">&times;</span>
+    <div class="modal-foto-content">
+        <img src="Imagens/natacao_artistica.jpg" alt="Natação Artística">
+    </div>
+</div>
+
+<div id="mergulho" class="modal-foto">
+    <span class="close">&times;</span>
+    <div class="modal-foto-content">
+        <img src="Imagens/mergulho.jpg" alt="Mergulho">
+    </div>
+</div>
+
+<!-- RODAPÉ -->
+<div class="rodape">
+    Contactos:
+    <br>
+    <b>Telefone</b> -> 935 427 806
+    <br>
+    <b>Email</b> -> sitedenatação@gmail.com
+    <br><br>
+    Direitos reservados:
+    <br>
+    <b>Criador</b> -> Rúben Fortunas Couto
+</div>
+
+<!-- JS FUNCIONAL DOS MODAIS -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const modalLinks = document.querySelectorAll('.modal-foto-link');
+    modalLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            const modalId = link.getAttribute('data-modal').trim();
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'flex';
+        });
+    });
+
+    const closeButtons = document.querySelectorAll('.modal-foto .close');
+    closeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.parentElement.style.display = 'none';
+        });
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-foto')) {
+            e.target.style.display = 'none';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

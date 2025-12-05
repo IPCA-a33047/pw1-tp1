@@ -1,0 +1,277 @@
+/* ----------------------------- */
+/* ESTILO GLOBAL */
+/* ----------------------------- */
+body {
+    background: linear-gradient(to bottom, #0b1b2b, #06203a);
+    font-family: Verdana, sans-serif;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+/* ----------------------------- */
+/* CABEÇALHO */
+/* ----------------------------- */
+.total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 50px;
+    background: rgba(0,50,100,0.8);
+    backdrop-filter: blur(5px);
+}
+
+.logotipo img {
+    width: 100px;
+}
+
+.titulo {
+    font-size: 50px;
+    font-weight: 900;
+    text-align: center;
+    flex-grow: 1;
+    color: #52e0ff;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #f0f0f0;
+    margin: 0 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.menu a:hover, .menu a.active {
+    color: #52e0ff;
+}
+
+/* ----------------------------- */
+/* CONTEÚDO */
+/* ----------------------------- */
+.conteudo, .meioHistoria, .meioTipos, .meioModalidades {
+    width: 90%;
+    margin: 50px auto;
+}
+
+.apresentacao, .recreacao, .terapeutica, .modalidade1, .modalidade2, .listaNordenada1, .listaNordenada2 {
+    text-align: justify;
+    padding: 25px;
+    background: rgba(0,50,100,0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.apresentacao p, .recreacao ul li, .terapeutica ul li, .modalidade1 ul li, .modalidade2 ul li, .listaNordenada1 li, .listaNordenada2 li {
+    font-size: 16pt;
+    line-height: 1.5;
+}
+
+
+/* ----------------------------- */
+/* RODAPÉ */
+/* ----------------------------- */
+.rodape {
+    background: rgba(0,50,100,0.8);
+    backdrop-filter: blur(5px);
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+    color: #f0f0f0;
+}
+
+/* ----------------------------- */
+/* GALERIA - HEADER E CONTAINER */
+/* ----------------------------- */
+header {
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 36pt;
+    font-weight: 900;
+    color: #52e0ff;
+}
+
+/* ----------------------------- */
+/* CARROSSEL - SLIDESHOW */
+/* ----------------------------- */
+.slideshow-container {
+    max-width: 700px; /* diminui de 900px para 700px */
+    position: relative;
+    margin: 40px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    background: rgba(0,50,100,0.3);
+    backdrop-filter: blur(8px);
+}
+
+.mySlides {
+    display: none;
+}
+
+.mySlides img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -25px;
+    padding: 16px;
+    color: #0b1b2b;
+    font-weight: bold;
+    font-size: 24px;
+    transition: 0.3s ease;
+    border-radius: 50%;
+    background-color: rgba(62,197,255,0.7);
+    user-select: none;
+}
+
+.prev:hover, .next:hover {
+    background-color: #52e0ff;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.text {
+    color: #f0f0f0;
+    font-size: 16px;
+    padding: 8px 12px;
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+.numbertext {
+    color: #f0f0f0;
+    font-size: 14px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 4px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.active, .dot:hover {
+    background-color: #52e0ff;
+}
+
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4} 
+    to {opacity: 1}
+}
+
+/* ----------------------------- */
+/* IMAGENS DIVERSAS */
+/* ----------------------------- */
+/* IMAGEM PRINCIPAL INÍCIO */
+.img2 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.img2 img.img-principal {
+    width: 60%;      /* reduz para 60% do container */
+    height: auto;    /* mantém proporção */
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* RESPONSIVO */
+@media screen and (max-width: 768px) {
+    .img2 img.img-principal {
+        width: 90%; /* ocupa mais espaço em telas pequenas */
+    }
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #022b3a;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    color: #fff;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+.modal-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+}
+
+.modal-content p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+.modal-link {
+    color: #00bfff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.modal-link:hover {
+    color: #00e5ff;
+}
+
+.modalidade1 ul li a {
+    text-decoration: none;
+    color: white;
+}
